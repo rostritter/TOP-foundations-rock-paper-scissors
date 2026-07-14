@@ -2,7 +2,8 @@
 let humanScore = 0;
 let computerScore = 0;
 
-// Create function named getComputerChoice(), that returns random "rock", "paper" oder "scissors"
+// Create function named getComputerChoice(), that returns random
+// "rock", "paper" oder "scissors"
 function getComputerChoice() {
     const randomNumber = Math.random();
     let computerChoice;
@@ -16,7 +17,8 @@ function getComputerChoice() {
     return computerChoice;
 }
 
-//Create fuction named getHumanChoice() that gets user input and returns a valid user choice ("rock", "paper", "scissors")
+//Create fuction named getHumanChoice() that gets user input and returns a valid
+//  user choice ("rock", "paper", "scissors")
 function getHumanChoice() {
     let humanChoice = prompt("rock, paper, or scissors?");
     humanChoice = humanChoice.toLowerCase();
@@ -53,7 +55,9 @@ function playGame() {
         }
 
     }
-//Your game will play 5 rounds. You will write a function named playGame that calls playRound to play 5 rounds, keeps track of the scores and declares a winner at the end.
+// Your game will play 5 rounds. You will write a function named playGame
+// that calls playRound to play 5 rounds, keeps track of the scores and declares
+// a winner at the end.
     playRound();
     playRound();
     playRound();
@@ -69,6 +73,6 @@ function playGame() {
         alert(`No winner ${humanScore} : ${computerScore}`)
     }   
 }
-
-
+console.log("1");
 playGame()
+console.log("2");
