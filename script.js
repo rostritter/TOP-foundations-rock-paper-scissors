@@ -1,4 +1,4 @@
-
+// #region -variables- 
 let humanScore = 0;
 let computerScore = 0;
 const humanScorePara = document.querySelector("#human-score");
@@ -10,8 +10,9 @@ const rockButton = document.querySelector("#rock-button");
 const paperButton = document.querySelector("#paper-button");
 const scissorsButton = document.querySelector("#scissors-button");
 const resetButton = document.querySelector("#reset-button");
+// #endregion
 
-
+// #region -buttons- 
 rockButton.addEventListener("click", (event) => {
     let humanChoice = event.target.dataset.choice;
     let computerChoice = getComputerChoice();
@@ -27,7 +28,12 @@ scissorsButton.addEventListener("click", (event) => {
     let computerChoice = getComputerChoice();
     playRound(humanChoice, computerChoice);
 });
+resetButton.addEventListener("click", (event) => {
+    resetGame();
+});
+// #endregion
 
+// #region -supporting functions- 
 function resetGame() {
     humanScorePara.textContent = `Your Score: 0`;
     computerScorePara.textContent = `Computer Score: 0`;
@@ -40,12 +46,7 @@ function resetGame() {
     computerScore = 0;
     
 
-} // für resetButton und gameEnd
-resetButton.addEventListener("click", (event) => {
-    resetGame();
-}); // Funktionalität noch einfügen
-
-// functions to support playRound():
+} // for resetButton and game end
 function getComputerChoice() {
     const randomNumber = Math.random();
     let computerChoice;
@@ -57,7 +58,7 @@ function getComputerChoice() {
         computerChoice = "scissors";
     }
     return computerChoice;
-}
+} // for playRound()
 function showOutcome(text) {
     const oldOutcome = document.querySelector("#outcome");
     if (oldOutcome) oldOutcome.remove();
@@ -66,9 +67,9 @@ function showOutcome(text) {
     outcome.textContent = text;
     outcome.id = "outcome";
     results.appendChild(outcome);
-}
+} // for playRound()
+// #endregion
 
-// main function
 function playRound(humanChoice, computerChoice) {
     let winner = "";
     if (humanChoice === computerChoice) {
@@ -98,4 +99,4 @@ function playRound(humanChoice, computerChoice) {
     if (computerScore >= 5 || humanScore >= 5) {
         resetGame()
     }
-}
+} // main function
