@@ -1,74 +1,101 @@
 
 let humanScore = 0;
 let computerScore = 0;
+const humanScorePara = document.querySelector("#human-score");
+const computerScorePara = document.querySelector("#computer-score");
 
-// Create function named getComputerChoice(), that returns random "rock", "paper" oder "scissors"
+const results = document.querySelector("#results")
+
+const rockButton = document.querySelector("#rock-button");
+const paperButton = document.querySelector("#paper-button");
+const scissorsButton = document.querySelector("#scissors-button");
+const resetButton = document.querySelector("#reset-button");
+
+
+rockButton.addEventListener("click", (event) => {
+    let humanChoice = event.target.dataset.choice;
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
+paperButton.addEventListener("click", (event) => {
+    let humanChoice = event.target.dataset.choice;
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
+scissorsButton.addEventListener("click", (event) => {
+    let humanChoice = event.target.dataset.choice;
+    let computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
+});
+
+function resetGame() {
+    humanScorePara.textContent = `Your Score: 0`;
+    computerScorePara.textContent = `Computer Score: 0`;
+    if (humanScore >= 5) {
+        showOutcome(`You Won the Game. Go For Another Win?`);
+    }else if (computerScore >= 5) {
+        showOutcome(`You Lost the Game. Maybe This Time?`);
+    }else showOutcome(`New Game, New Luck!`);
+    humanScore = 0;
+    computerScore = 0;
+    
+
+} // für resetButton und gameEnd
+resetButton.addEventListener("click", (event) => {
+    resetGame();
+}); // Funktionalität noch einfügen
+
+// functions to support playRound():
 function getComputerChoice() {
     const randomNumber = Math.random();
     let computerChoice;
-    if (randomNumber >= 0 && randomNumber < 1/3) {
+    if (randomNumber < 1/3) {
         computerChoice = "rock";
-    }else if (randomNumber >= 1/3 && randomNumber < 2/3) {
+    }else if (randomNumber < 2/3) {
         computerChoice = "paper";
-    }else if (randomNumber >= 2/3 && randomNumber < 1) {
+    }else {
         computerChoice = "scissors";
     }
     return computerChoice;
 }
+function showOutcome(text) {
+    const oldOutcome = document.querySelector("#outcome");
+    if (oldOutcome) oldOutcome.remove();
 
-//Create fuction named getHumanChoice() that gets user input and returns a valid user choice ("rock", "paper", "scissors")
-function getHumanChoice() {
-    let humanChoice = prompt("rock, paper, or scissors?");
-    humanChoice = humanChoice.toLowerCase();
-    return humanChoice;
+    const outcome = document.createElement("p");
+    outcome.textContent = text;
+    outcome.id = "outcome";
+    results.appendChild(outcome);
 }
 
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0; 
-    function playRound(humanChoice, computerChoice) {
-        humanChoice = getHumanChoice();
-        computerChoice = getComputerChoice();
-        let winner = "";
-        if (humanChoice === computerChoice) {
-            winner = "tie";
-        }else if (humanChoice === "rock" && computerChoice === "scissors" ||
-                humanChoice === "paper" && computerChoice === "rock" ||
-                humanChoice === "scissors" && computerChoice === "paper") {
-            winner = "human";
-        }else if (humanChoice === "rock" && computerChoice === "paper" ||
-                humanChoice === "paper" && computerChoice === "scissors" ||
-                humanChoice === "scissors" && computerChoice === "rock") {
-            winner = "computer";
-        }  
-    
-        if (winner === "tie") {
-            alert(`No winner! both have ${humanChoice}`)
-        }else if (winner === "human") {
-            humanScore += 1;
-            alert(`You win! ${humanChoice} beats ${computerChoice}`)
-        }else if (winner === "computer") {
-            computerScore += 1;
-            alert(`You lose! ${computerChoice} beats ${humanChoice}`)
-        }
+// main function
+function playRound(humanChoice, computerChoice) {
+    let winner = "";
+    if (humanChoice === computerChoice) {
+        winner = "tie";
+    }else if (humanChoice === "rock" && computerChoice === "scissors" ||
+            humanChoice === "paper" && computerChoice === "rock" ||
+            humanChoice === "scissors" && computerChoice === "paper") {
+        winner = "human";
+    }else if (humanChoice === "rock" && computerChoice === "paper" ||
+            humanChoice === "paper" && computerChoice === "scissors" ||
+            humanChoice === "scissors" && computerChoice === "rock") {
+        winner = "computer";
+    }  
 
+    if (winner === "tie") {
+        showOutcome(`No winner! both have ${humanChoice}`);
+    }else if (winner === "human") {
+        humanScore += 1;
+        showOutcome(`You win the round! ${humanChoice} beats ${computerChoice}`);
+        humanScorePara.textContent = `Your Score: ${humanScore}`;
+    }else if (winner === "computer") {
+        computerScore += 1;
+        showOutcome(`You lose the round! ${computerChoice} beats ${humanChoice}`);
+        computerScorePara.textContent = `Computer Score: ${computerScore}`;
     }
-//Your game will play 5 rounds. You will write a function named playGame that calls playRound to play 5 rounds, keeps track of the scores and declares a winner at the end.
-    playRound();
-    playRound();
-    playRound();
-    playRound();
-    playRound();
-
-    if (humanScore > computerScore) {
-        alert(`You won the game ${humanScore} : ${computerScore}`)
-    }else if (humanScore < computerScore) {
-        alert(`You lost the game ${humanScore} : ${computerScore}`)
-    
-    }else {
-        alert(`No winner ${humanScore} : ${computerScore}`)
-    }   
+    // Game Loop
+    if (computerScore >= 5 || humanScore >= 5) {
+        resetGame()
+    }
 }
-
-
-playGame()
